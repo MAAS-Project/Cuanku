@@ -1,0 +1,48 @@
+name: Build APK CuanKu
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.35.x
+          cache: true
+
+      - name: Buat folder Android (jika belum ada)
+        run: |
+          if [ ! -d android ]; then
+            flutter create . --platforms=android --org com.cuanku --project-name cuanku
+          fi
+
+      - name: Nama aplikasi & ikon
+        run: |
+          sed -i 's/android:label="[^"]*"/android:label="CuanKu"/' android/app/src/main/AndroidManifest.xml
+          cp -r branding/android/res/* android/app/src/main/res/
+
+      - name: Ambil dependensi
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Ganti nama file
+        run: cp build/app/outputs/flutter-apk/app-release.apk CuanKu.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CuanKu-APK
+          path: CuanKu.apk
