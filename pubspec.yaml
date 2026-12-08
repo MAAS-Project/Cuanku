@@ -1,0 +1,25 @@
+name: cuanku
+description: "CuanKu - Aplikasi pencatat keuangan pribadi (pengeluaran, pemasukan, anggaran, tabungan, utang, patungan)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  provider: ^6.1.2
+  path_provider: ^2.1.5
+  share_plus: ^11.0.0
+  file_picker: ^10.1.0
+  crypto: ^3.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
